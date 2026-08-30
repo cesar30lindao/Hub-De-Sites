@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VivaLar Imóveis — Portal Imobiliário de Alto Padrão</title>
+    <meta name="description" content="VivaLar Imóveis - Compre, venda ou alugue casas, apartamentos de luxo e coberturas nas melhores localizações.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .realestate-hero {
+            background: linear-gradient(rgba(11, 15, 25, 0.65), rgba(11, 15, 25, 0.85)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 90px 0 70px 0;
+            text-align: center;
+        }
+        .search-filter-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+            margin-top: -40px;
+            position: relative;
+            z-index: 20;
+        }
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+            margin-top: 40px;
+        }
+        .prop-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+        }
+        .prop-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-lg);
+        }
+        .prop-img-wrap {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+        .prop-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .prop-card:hover .prop-img {
+            transform: scale(1.06);
+        }
+        .prop-price-badge {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+        .prop-specs {
+            display: flex;
+            gap: 16px;
+            padding: 12px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            margin: 14px 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        @media (max-width: 768px) {
+            .realestate-hero { padding: 60px 0 50px 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-mesh"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="pagina6.html" class="brand-logo">
+                <div class="brand-icon" style="background: linear-gradient(135deg, #10b981, #3b82f6);">🏠</div>
+                <span>VIVA<span class="text-gradient">LAR</span></span>
+            </a>
+            
+            <div class="nav-actions">
+                <a href="pagina2.html" class="btn btn-secondary" style="font-size: 13px;">⬅️ Voltar ao Hub</a>
+                <a href="#contato" class="btn btn-primary">Anunciar Imóvel</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="realestate-hero">
+        <div class="container">
+            <h1 style="font-size: 46px; font-weight: 800; line-height: 1.15; margin-bottom: 16px;">Sua Nova História Começa no <span style="color: var(--accent-secondary);">Lugar Certo</span></h1>
+            <p style="font-size: 18px; max-width: 700px; margin: 0 auto 30px auto; opacity: 0.9;">Descubra residências de alto padrão, coberturas exclusivas e opções com excelente potencial de valorização.</p>
+        </div>
+    </section>
+
+    <!-- BARRA DE FILTRO DE IMÓVEIS -->
+    <div class="container">
+        <div class="search-filter-card">
+            <form id="filterForm" onsubmit="filterProperties(event)" class="form-grid">
+                <div class="form-group">
+                    <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">FINALIDADE</label>
+                    <select class="form-control" id="filterFinalidade">
+                        <option value="todos">Comprar ou Alugar</option>
+                        <option value="venda">Venda</option>
+                        <option value="aluguel">Aluguel</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">TIPO DE IMÓVEL</label>
+                    <select class="form-control" id="filterTipo">
+                        <option value="todos">Todos os Tipos</option>
+                        <option value="casa">Casa de Luxo</option>
+                        <option value="apartamento">Apartamento</option>
+                        <option value="cobertura">Cobertura Duplex</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">LOCALIZAÇÃO</label>
+                    <input type="text" class="form-control" id="filterLocal" placeholder="Bairro ou cidade...">
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: flex-end;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">
+                        🔍 Filtrar Imóveis
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CATÁLOGO DE IMÓVEIS -->
+    <section class="container" style="margin-top: 50px; margin-bottom: 60px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;">
+            <div>
+                <h2 style="font-size: 32px;">Imóveis em <span class="text-gradient">Destaque</span></h2>
+                <p style="color: var(--text-secondary);">As melhores oportunidades selecionadas por nossa curadoria imobiliária.</p>
+            </div>
+            <div style="font-size: 14px; font-weight: 600; color: var(--accent-emerald);">
+                🟢 24 novos imóveis cadastrados esta semana
+            </div>
+        </div>
+
+        <div class="property-grid" id="propertyGrid">
+            <!-- IMÓVEL 1 -->
+            <article class="prop-card" data-tipo="casa" data-finalidade="venda" data-search="mansao alphaville luxo casa venda">
+                <div class="prop-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" class="prop-img" alt="Mansão Alphaville">
+                    <div class="badge-top-left" style="background: rgba(16, 185, 129, 0.85); color: white;">Venda</div>
+                    <div class="prop-price-badge">R$ 3.850.000</div>
+                </div>
+                <div style="padding: 20px; display: flex; flex-direction: column; flex: 1;">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">Mansão Contemporânea Alphaville</h3>
+                    <p style="font-size: 13px; color: var(--text-secondary);">Barueri, São Paulo — Condomínio Fechado</p>
+                    
+                    <div class="prop-specs">
+                        <span>🛏️ 4 Suítes</span>
+                        <span>🛁 5 Banheiros</span>
+                        <span>📐 450 m²</span>
+                        <span>🚗 4 Vagas</span>
+                    </div>
+
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; flex: 1;">Arquitetura moderna com pé-direito duplo, piscina aquecida, espaço gourmet integrado e automação residencial.</p>
+
+                    <button class="btn btn-primary" onclick="scheduleVisit('Mansão Alphaville')">📅 Agendar Visita</button>
+                </div>
+            </article>
+
+            <!-- IMÓVEL 2 -->
+            <article class="prop-card" data-tipo="apartamento" data-finalidade="venda" data-search="apartamento jardins sao paulo varanda gourmet venda">
+                <div class="prop-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" class="prop-img" alt="Apartamento Jardins">
+                    <div class="badge-top-left" style="background: rgba(16, 185, 129, 0.85); color: white;">Venda</div>
+                    <div class="prop-price-badge">R$ 1.420.000</div>
+                </div>
+                <div style="padding: 20px; display: flex; flex-direction: column; flex: 1;">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">Apartamento Vista Mar & Verde</h3>
+                    <p style="font-size: 13px; color: var(--text-secondary);">Jardins, São Paulo — Próximo ao Metrô</p>
+                    
+                    <div class="prop-specs">
+                        <span>🛏️ 3 Dorms</span>
+                        <span>🛁 2 Banheiros</span>
+                        <span>📐 120 m²</span>
+                        <span>🚗 2 Vagas</span>
+                    </div>
+
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; flex: 1;">Planta otimizada, varanda gourmet envidraçada, marcenaria planejada e condomínio com lazer completo.</p>
+
+                    <button class="btn btn-primary" onclick="scheduleVisit('Apartamento Jardins')">📅 Agendar Visita</button>
+                </div>
+            </article>
+
+            <!-- IMÓVEL 3 -->
+            <article class="prop-card" data-tipo="cobertura" data-finalidade="aluguel" data-search="cobertura duplex vila nova conceicao aluguel jacuzzi">
+                <div class="prop-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" class="prop-img" alt="Cobertura Duplex">
+                    <div class="badge-top-left" style="background: rgba(6, 182, 212, 0.85); color: white;">Aluguel</div>
+                    <div class="prop-price-badge">R$ 18.500 <span style="font-size: 12px; font-weight: 400;">/mês</span></div>
+                </div>
+                <div style="padding: 20px; display: flex; flex-direction: column; flex: 1;">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">Cobertura Duplex com Solarium</h3>
+                    <p style="font-size: 13px; color: var(--text-secondary);">Vila Nova Conceição, SP</p>
+                    
+                    <div class="prop-specs">
+                        <span>🛏️ 4 Suítes</span>
+                        <span>🛁 6 Banheiros</span>
+                        <span>📐 380 m²</span>
+                        <span>🚗 3 Vagas</span>
+                    </div>
+
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; flex: 1;">Cobertura exclusiva com vista panorâmica de 360°, Jacuzzi no terraço, lareira e acabamentos de altíssimo padrão.</p>
+
+                    <button class="btn btn-primary" onclick="scheduleVisit('Cobertura Duplex')">📅 Agendar Visita</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- FORMULÁRIO DE ATENDIMENTO COM CORRETOR -->
+    <section id="contato" class="container" style="margin-bottom: 60px;">
+        <div class="booking-section">
+            <h2 style="font-size: 28px; text-align: center; margin-bottom: 8px;">Fale com um <span class="text-gradient">Corretor Especialista</span></h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 30px;">Dúvidas sobre financiamento, documentação ou agendamentos? Estamos prontos para ajudar.</p>
+
+            <form id="realtorForm" onsubmit="handleRealtorSubmit(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label style="font-size: 14px; font-weight: 600;">Seu Nome *</label>
+                        <input type="text" class="form-control" placeholder="ex: Fernanda Oliveira" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-size: 14px; font-weight: 600;">Telefone / WhatsApp *</label>
+                        <input type="tel" class="form-control" placeholder="(11) 98888-7777" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label style="font-size: 14px; font-weight: 600;">Imóvel de Interesse ou Mensagem</label>
+                        <textarea class="form-control" rows="3" placeholder="Informe o imóvel que deseja visitar ou seu interesse..." required></textarea>
+                    </div>
+                </div>
+
+                <div style="margin-top: 24px; text-align: center;">
+                    <button type="submit" id="submitRealtorBtn" class="btn btn-primary" style="padding: 14px 36px; font-size: 16px;">
+                        💬 Iniciar Atendimento via WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span>VIVA<span class="text-gradient">LAR</span></span>
+                    <p style="font-size: 13px; color: var(--text-muted); font-weight: 400; margin-top: 4px;">Sua imobiliária digital de confiança para soluções residenciais.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="pagina2.html">⬅️ Voltar ao Hub</a>
+                    <a href="#contato">Atendimento</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 VivaLar Imóveis — Todos os direitos reservados. CRECI 12345-J.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function filterProperties(event) {
+            event.preventDefault();
+            const finalidade = document.getElementById('filterFinalidade').value;
+            const tipo = document.getElementById('filterTipo').value;
+            const local = document.getElementById('filterLocal').value.toLowerCase().trim();
+
+            const cards = document.querySelectorAll('.prop-card');
+
+            cards.forEach(card => {
+                const cardTipo = card.getAttribute('data-tipo');
+                const cardFinalidade = card.getAttribute('data-finalidade');
+                const cardSearch = card.getAttribute('data-search').toLowerCase();
+
+                const finalidadeMatches = (finalidade === 'todos' || cardFinalidade === finalidade);
+                const tipoMatches = (tipo === 'todos' || cardTipo === tipo);
+                const localMatches = (local === '' || cardSearch.includes(local));
+
+                if (finalidadeMatches && tipoMatches && localMatches) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function scheduleVisit(propertyName) {
+            alert('🏠 Solicitação recebida para "' + propertyName + '"! Nosso corretor entrará em contato em instantes para agendar sua visita.');
+        }
+
+        function handleRealtorSubmit(event) {
+            event.preventDefault();
+            const btn = document.getElementById('submitRealtorBtn');
+            btn.textContent = '⏳ Conectando...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.textContent = '✓ Atendimento Conectado!';
+                btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                alert('📱 Um corretor especializado VivaLar foi designado para o seu atendimento.');
+                document.getElementById('realtorForm').reset();
+
+                setTimeout(() => {
+                    btn.textContent = '💬 Iniciar Atendimento via WhatsApp';
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 4000);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

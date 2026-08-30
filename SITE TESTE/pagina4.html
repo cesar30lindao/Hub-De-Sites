@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caio César Da Silva — Dev Web, Técnico em Dev. Sistemas & Filmmaker</title>
+    <meta name="description" content="Currículo e portfólio profissional de Caio César Da Silva. Desenvolvedor Web, Técnico em Desenvolvimento de Sistemas (DEV), Filmmaker e Operador de Máquinas Industriais DTF na BrasilDTF.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .profile-hero {
+            padding: 80px 0 60px 0;
+            background: radial-gradient(circle at 70% 30%, rgba(99, 102, 241, 0.2) 0%, transparent 65%);
+        }
+        .profile-flex {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .profile-avatar-box {
+            position: relative;
+            text-align: center;
+        }
+        .profile-avatar {
+            width: 260px;
+            height: 320px;
+            border-radius: 24px;
+            object-fit: cover;
+            object-position: center;
+            border: 3px solid var(--accent-primary);
+            box-shadow: var(--shadow-glow), var(--shadow-lg);
+        }
+        .info-pill-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0 24px 0;
+        }
+        .info-pill {
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: var(--text-primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .linkedin-card {
+            background: linear-gradient(135deg, rgba(10, 102, 194, 0.15), rgba(18, 26, 43, 0.95));
+            border: 1px solid rgba(10, 102, 194, 0.4);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(10, 102, 194, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .linkedin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #0a66c2;
+            color: white;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(10, 102, 194, 0.4);
+            transition: var(--transition);
+        }
+        .linkedin-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(10, 102, 194, 0.6);
+        }
+        .company-card {
+            background: linear-gradient(135deg, rgba(18, 26, 43, 0.95), rgba(11, 15, 25, 0.9));
+            border: 1px solid var(--accent-emerald);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            margin: 40px 0;
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        .company-logo-wrap {
+            background: #ffffff;
+            border: 2px solid #f59e0b;
+            border-radius: 20px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.25);
+            overflow: hidden;
+            width: 190px;
+            height: 190px;
+            margin: 0 auto;
+        }
+        .company-logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 12px;
+        }
+        .services-dev-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+        .service-dev-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            transition: var(--transition);
+        }
+        .service-dev-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            transition: var(--transition);
+        }
+        .skill-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-top: 30px;
+            border-left: 2px solid var(--border-color);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 32px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-primary);
+        }
+        @media (max-width: 800px) {
+            .profile-flex { grid-template-columns: 1fr; text-align: center; }
+            .profile-avatar-box { margin-bottom: 20px; }
+            .info-pill-bar { justify-content: center; }
+            .company-card { grid-template-columns: 1fr; text-align: center; }
+            .company-logo-wrap { margin: 0 auto; width: 100%; max-width: 260px; }
+            .linkedin-card { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-mesh"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="pagina4.html" class="brand-logo">
+                <div class="brand-icon" style="background: linear-gradient(135deg, #6366f1, #06b6d4);">⚡</div>
+                <span>CAIO<span class="text-gradient">.CÉSAR (DEV)</span></span>
+            </a>
+            
+            <div class="nav-actions">
+                <a href="pagina2.html" class="btn btn-secondary" style="font-size: 13px;">⬅️ Voltar ao Hub</a>
+                <a href="https://www.linkedin.com/in/caio-cesar-da-silva/" target="_blank" class="linkedin-badge" style="padding: 8px 14px; font-size: 13px;">in LinkedIn</a>
+                <a href="#contato" class="btn btn-primary">Fale Comigo</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION - CAIO CÉSAR DA SILVA -->
+    <section class="profile-hero">
+        <div class="container profile-flex">
+            <div class="profile-avatar-box">
+                <img src="caio_cesar.jpg" class="profile-avatar" alt="Caio César Da Silva">
+                <div style="margin-top: 14px;">
+                    <span class="status-indicator" style="display: inline-flex;">
+                        <span class="dot-pulse"></span> Disponível para Projetos & Estágio
+                    </span>
+                </div>
+            </div>
+
+            <div>
+                <h1 style="font-size: 42px; font-weight: 800; margin-bottom: 8px;">Caio César Da Silva</h1>
+                <h2 class="text-gradient" style="font-size: 22px; font-weight: 700; margin-bottom: 12px;">Técnico em Desenvolvimento de Sistemas (DEV) | Desenvolvedor Web & Criador de Sites</h2>
+                
+                <div class="info-pill-bar">
+                    <span class="info-pill">💻 Dev Web & Criação de Sites</span>
+                    <span class="info-pill">🎓 Técnico em Dev. de Sistemas (3º Ano)</span>
+                    <span class="info-pill" style="border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1);">🏢 Empregado na BrasilDTF</span>
+                    <span class="info-pill">🎬 Filmmaker & Editor de Vídeo</span>
+                    <span class="info-pill">🖨️ Máquinas Industriais DTF</span>
+                </div>
+
+                <p style="font-size: 16px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px; max-width: 680px;">
+                    E aí! Sou o <strong>Caio César Da Silva</strong>, tenho 18 anos, sou <strong>Desenvolvedor Web e Técnico em Desenvolvimento de Sistemas (DEV)</strong> no último ano de formação. Crio sites modernos, portais interativos e sistemas web sob medida, além de atuar como operador de <strong>máquinas industriais de impressão DTF</strong> na empresa <strong>BrasilDTF</strong> e produtor audiovisual (Filmmaker).
+                </p>
+
+                <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+                    <a href="https://www.linkedin.com/in/caio-cesar-da-silva/" target="_blank" class="linkedin-badge">
+                        <span>in</span> Conectar no LinkedIn
+                    </a>
+                    <a href="#servicos-dev" class="btn btn-primary" style="padding: 12px 24px;">🌐 Ver Meus Serviços de Sites</a>
+                    <a href="#contato" class="btn btn-secondary" style="padding: 12px 24px;">💬 Enviar Mensagem</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARD DO LINKEDIN -->
+    <section class="container">
+        <div class="linkedin-card">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="font-size: 40px; background: #0a66c2; color: white; width: 64px; height: 64px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-weight: 800;">
+                    in
+                </div>
+                <div>
+                    <h3 style="font-size: 22px; font-weight: 800; color: white;">Perfil Profissional no LinkedIn</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-top: 4px;">Acompanhe minha trajetória técnica, conexões de mercado e competências em <strong>linkedin.com/in/caio-cesar-da-silva</strong></p>
+                </div>
+            </div>
+            
+            <a href="https://www.linkedin.com/in/caio-cesar-da-silva/" target="_blank" class="linkedin-badge" style="padding: 12px 24px; font-size: 15px;">
+                🚀 Visitar LinkedIn de Caio César
+            </a>
+        </div>
+    </section>
+
+    <!-- O QUE EU FAÇO COMO DEV (CRIAÇÃO DE SITES & SISTEMAS) -->
+    <section id="servicos-dev" class="container" style="margin-top: 50px;">
+        <h2 style="font-size: 32px; text-align: center;">Criação de Sites & <span class="text-gradient">Desenvolvimento DEV</span></h2>
+        <p style="text-align: center; color: var(--text-secondary); margin-top: 6px;">Desenvolvo soluções web completas com foco em beleza visual, velocidade e funcionalidade.</p>
+
+        <div class="services-dev-grid">
+            <div class="service-dev-card">
+                <div style="font-size: 36px; margin-bottom: 12px;">🌐</div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Criação de Sites Profissionais</h3>
+                <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">Desenvolvimento de landing pages, portais corporativos, sites para prestadores de serviço e e-commerces elegantes e de alta conversão.</p>
+            </div>
+
+            <div class="service-dev-card">
+                <div style="font-size: 36px; margin-bottom: 12px;">💻</div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Sistemas Web & Hubs Interativos</h3>
+                <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">Construção de aplicações web dinâmicas com busca em tempo real, filtros por categoria, modais de pré-visualização ao vivo e integração de APIs.</p>
+            </div>
+
+            <div class="service-dev-card">
+                <div style="font-size: 36px; margin-bottom: 12px;">📱</div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Design Responsivo & UX/UI</h3>
+                <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">Garantia de que seu site funcione perfeitamente em smartphones, tablets e computadores, com animações suaves e visual contemporâneo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTAQUE EMPRESA ATUAL: BRASILDTF -->
+    <section class="container">
+        <div class="company-card">
+            <div class="company-logo-wrap">
+                <img src="brasildtf_logo_oficial.jpg" alt="Logo Oficial Brasil DTF">
+            </div>
+            <div>
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;">
+                    <h3 style="font-size: 24px; font-weight: 800;">BrasilDTF — Máquinas e Insumos</h3>
+                    <span style="background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">Empresa Atual</span>
+                </div>
+                <p style="font-size: 15px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px;">
+                    A <strong>BrasilDTF</strong> é a maior referência nacional em equipamentos industriais de impressão DTF e DTF UV no Brasil.
+                </p>
+                <div style="font-size: 14px; color: var(--text-primary); line-height: 1.5;">
+                    📌 <strong>Minha Atuação:</strong> Operador de máquinas industriais de impressão, gerenciamento de insumos e RIP de impressão, integrando o lado técnico industrial com gravação e edição de vídeos da empresa.
+                </div>
+                <div style="margin-top: 16px;">
+                    <a href="https://brasildtf.com.br/" target="_blank" class="btn btn-secondary" style="font-size: 13px; padding: 8px 16px;">🌐 Conheça a BrasilDTF</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAINEL DE ESTATÍSTICAS DO CAIO -->
+    <div class="container">
+        <div class="stats-bar">
+            <div class="stat-box">
+                <div class="stat-number text-gradient">DEV Web</div>
+                <div class="stat-label">Criação de Sites</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" style="color: var(--accent-emerald);">BrasilDTF</div>
+                <div class="stat-label">Empresa Atual (DTF Industrial)</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" style="color: var(--accent-secondary);">Filmmaker</div>
+                <div class="stat-label">Edição & Audiovisual</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" style="color: var(--accent-amber);">Último Ano</div>
+                <div class="stat-label">Técnico Dev. Sistemas</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CURRÍCULO ONLINE / LINHA DO TEMPO DE EXPERIÊNCIAS -->
+    <section id="experiencia" class="container" style="margin-top: 60px;">
+        <h2 style="font-size: 32px; text-align: center;">Currículo & <span class="text-gradient">Experiência Profissional</span></h2>
+        <p style="text-align: center; color: var(--text-secondary); margin-top: 6px;">Trajetória prática no mercado, projetos de programação e atuação profissional.</p>
+
+        <div style="max-width: 850px; margin: 36px auto 0 auto;">
+            <div class="timeline">
+                <!-- CARGO 1: BRASILDTF -->
+                <div class="timeline-item">
+                    <span style="font-size: 13px; color: var(--accent-emerald); font-weight: 700;">2024 — PRESENTE (EMPREGO ATUAL)</span>
+                    <h3 style="font-size: 20px; font-weight: 700; margin-top: 2px;">Operador de Máquinas Industriais DTF & Produção Audiovisual</h3>
+                    <strong style="color: var(--accent-secondary); font-size: 14px;">BrasilDTF — Máquinas e Insumos</strong>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-top: 8px; line-height: 1.6;">
+                        • Operação e manutenção preventiva de impressoras industriais DTF e DTF UV.<br>
+                        • Preparação de arquivos gráficos, calibração RIP e acompanhamento de produção.<br>
+                        • Captação e edição de vídeos das máquinas e equipamentos em ação.
+                    </p>
+                </div>
+
+                <!-- DEV E CRIAÇÃO DE SITES -->
+                <div class="timeline-item">
+                    <span style="font-size: 13px; color: var(--accent-primary); font-weight: 700;">2024 — PRESENTE</span>
+                    <h3 style="font-size: 20px; font-weight: 700; margin-top: 2px;">Desenvolvedor Web & Criador de Sites (DEV)</h3>
+                    <strong style="color: var(--accent-secondary); font-size: 14px;">Projetos Digitais & Sistemas Web</strong>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-top: 8px; line-height: 1.6;">
+                        • Criação de sites responsivos modernos com HTML5, CSS3, JavaScript ES6+ e Glassmorphic UI.<br>
+                        • Desenvolvimento do **Cesar Estética Automotiva** (site completo com agendamentos).<br>
+                        • Desenvolvimento do **Portal Hub de Sites** (central com filtro instantâneo e live preview).
+                    </p>
+                </div>
+
+                <!-- CARGO: FILMMAKER -->
+                <div class="timeline-item">
+                    <span style="font-size: 13px; color: var(--accent-secondary); font-weight: 700;">2023 — PRESENTE</span>
+                    <h3 style="font-size: 20px; font-weight: 700; margin-top: 2px;">Filmmaker & Editor de Vídeo</h3>
+                    <strong style="color: var(--accent-secondary); font-size: 14px;">Produção Audiovisual Freelance</strong>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-top: 8px; line-height: 1.6;">
+                        • Gravação de conteúdos institucionais, comerciais e vídeos dinâmicos para Reels/TikTok.<br>
+                        • Edição completa, ritmo de cortes, transições modernas e tratamento de áudio.
+                    </p>
+                </div>
+
+                <!-- FORMACÃO: TÉCNICO DEV SISTEMAS -->
+                <div class="timeline-item">
+                    <span style="font-size: 13px; color: var(--accent-amber); font-weight: 700;">2024 — 2026 (3º / ÚLTIMO ANO)</span>
+                    <h3 style="font-size: 20px; font-weight: 700; margin-top: 2px;">Técnico em Desenvolvimento de Sistemas (DEV)</h3>
+                    <strong style="color: var(--accent-secondary); font-size: 14px;">Ensino Técnico Profissionalizante</strong>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-top: 8px; line-height: 1.6;">
+                        • Aprendizado em Lógica de Programação, Algoritmos, Banco de Dados SQL e Engenharia de Software.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HABILIDADES E COMPETÊNCIAS DO LINKEDIN -->
+    <section class="container" style="margin-top: 60px;">
+        <h2 style="font-size: 32px; text-align: center;">Competências & <span class="text-gradient">Habilidades Técnicas</span></h2>
+        <p style="text-align: center; color: var(--text-secondary); margin-top: 6px;">Principais competências destacadas no meu perfil do LinkedIn.</p>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div style="font-size: 32px; margin-bottom: 10px;">💻</div>
+                <strong style="display: block; font-size: 18px; margin-bottom: 6px;">Desenvolvimento Web (DEV)</strong>
+                <p style="font-size: 14px; color: var(--text-secondary);">Criação de sites modernos, HTML5, CSS3, JavaScript ES6+, layouts reativos, animações CSS e integração web.</p>
+            </div>
+
+            <div class="skill-card">
+                <div style="font-size: 32px; margin-bottom: 10px;">⚙️</div>
+                <strong style="display: block; font-size: 18px; margin-bottom: 6px;">Desenvolvimento de Sistemas</strong>
+                <p style="font-size: 14px; color: var(--text-secondary);">Lógica de programação, modelagem de banco de dados, estruturação de dados e conceitos de engenharia de software.</p>
+            </div>
+
+            <div class="skill-card">
+                <div style="font-size: 32px; margin-bottom: 10px;">🎬</div>
+                <strong style="display: block; font-size: 18px; margin-bottom: 6px;">Filmmaking & Edição de Vídeo</strong>
+                <p style="font-size: 14px; color: var(--text-secondary);">Edição de vídeo com ritmo dinâmico, produção audiovisual, enquadramentos de câmera, iluminação e sonorização.</p>
+            </div>
+
+            <div class="skill-card">
+                <div style="font-size: 32px; margin-bottom: 10px;">🖨️</div>
+                <strong style="display: block; font-size: 18px; margin-bottom: 6px;">Impressão Industrial DTF / DTF UV</strong>
+                <p style="font-size: 14px; color: var(--text-secondary);">Operação gráfica na BrasilDTF, calibração RIP, manutenção de máquinas e controle de processos de produção têxtil/UV.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJETOS DO CAIO NO HUB -->
+    <section class="container" style="margin-top: 60px;">
+        <h2 style="font-size: 32px; text-align: center;">Projetos Desenvolvidos por <span class="text-gradient">Caio César</span></h2>
+        
+        <div class="cards-grid" style="margin-top: 30px;">
+            <article class="site-card">
+                <div class="card-preview-header" style="background-image: url('https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80');">
+                    <div class="badge-top-left">🚗 Automotivo</div>
+                </div>
+                <div class="card-body">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Cesar Estética Automotiva</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;">Website completo de estética veicular criado por Caio César, com agendamentos e design responsivo.</p>
+                    <a href="index.html" class="btn btn-primary" style="margin-top: auto;">🚀 Ver Projeto</a>
+                </div>
+            </article>
+
+            <article class="site-card">
+                <div class="card-preview-header" style="background-image: url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80');">
+                    <div class="badge-top-left">⚡ Hub Central</div>
+                </div>
+                <div class="card-body">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 8px;">Portal Hub de Navegação</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;">Central unificada de aplicações web com busca em tempo real, filtros e modal de pré-visualização ao vivo.</p>
+                    <a href="pagina2.html" class="btn btn-primary" style="margin-top: auto;">🚀 Ver Hub</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- FORMULÁRIO DE CONTATO DIRETO -->
+    <section id="contato" class="container" style="margin-top: 60px; margin-bottom: 60px;">
+        <div class="booking-section">
+            <h2 style="font-size: 28px; text-align: center; margin-bottom: 8px;">Entre em Contato com <span class="text-gradient">Caio César</span></h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 30px;">Disponível para criação de sites, projetos de desenvolvimento (DEV), produção de vídeo e oportunidades profissionais.</p>
+
+            <form id="caioContactForm" onsubmit="handleCaioContactSubmit(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label style="font-size: 14px; font-weight: 600;">Seu Nome *</label>
+                        <input type="text" class="form-control" placeholder="ex: Roberto Santos" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="font-size: 14px; font-weight: 600;">Seu E-mail ou WhatsApp *</label>
+                        <input type="text" class="form-control" placeholder="seu.email@exemplo.com ou (11) 99999-9999" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label style="font-size: 14px; font-weight: 600;">Assunto da Mensagem *</label>
+                        <select class="form-control" required>
+                            <option value="">Selecione o Assunto</option>
+                            <option value="criacao_site">Criação de Site / Projeto DEV Web</option>
+                            <option value="filmmaker">Projeto Audiovisual / Edição de Vídeo</option>
+                            <option value="dtf">Máquinas Industriais DTF / BrasilDTF</option>
+                            <option value="outros">Outros Assuntos / Oportunidades no LinkedIn</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label style="font-size: 14px; font-weight: 600;">Sua Mensagem *</label>
+                        <textarea class="form-control" rows="4" placeholder="Escreva a sua mensagem para o Caio..." required></textarea>
+                    </div>
+                </div>
+
+                <div style="margin-top: 24px; text-align: center;">
+                    <button type="submit" id="submitCaioBtn" class="btn btn-primary" style="padding: 14px 36px; font-size: 16px;">
+                        📩 Enviar Mensagem Direta
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span>CAIO<span class="text-gradient">.CÉSAR</span></span>
+                    <p style="font-size: 13px; color: var(--text-muted); font-weight: 400; margin-top: 4px;">Caio César Da Silva — Dev Web, Técnico em Dev. de Sistemas, Filmmaker & Operador DTF na BrasilDTF.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="pagina2.html">⬅️ Voltar ao Hub</a>
+                    <a href="https://www.linkedin.com/in/caio-cesar-da-silva/" target="_blank">LinkedIn</a>
+                    <a href="https://brasildtf.com.br/" target="_blank">BrasilDTF</a>
+                    <a href="#contato">Contato</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Caio César Da Silva — Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleCaioContactSubmit(event) {
+            event.preventDefault();
+            const btn = document.getElementById('submitCaioBtn');
+            btn.textContent = '⏳ Enviando...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.textContent = '✓ Mensagem Enviada com Sucesso!';
+                btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                alert('🎉 Sua mensagem foi enviada com sucesso para Caio César Da Silva!');
+                document.getElementById('caioContactForm').reset();
+
+                setTimeout(() => {
+                    btn.textContent = '📩 Enviar Mensagem Direta';
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 4000);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

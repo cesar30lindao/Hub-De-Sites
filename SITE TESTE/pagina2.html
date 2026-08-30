@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Hub — Central de Navegação de Sites</title>
+    <meta name="description" content="Hub central de aplicações web, portais corporativos, serviços automotivos, médicos e imobiliários.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Fundo Dinâmico -->
+    <div class="bg-mesh"></div>
+
+    <!-- NAVBAR FIXA -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="pagina2.html" class="brand-logo">
+                <div class="brand-icon">⚡</div>
+                <span>PORTAL<span class="text-gradient">HUB</span></span>
+            </a>
+            
+            <div class="nav-actions">
+                <div class="status-indicator">
+                    <span class="dot-pulse"></span>
+                    <span>4 Portais Operacionais</span>
+                </div>
+                
+                <button class="theme-toggle-btn" id="themeToggleBtn" title="Alternar Tema Claro/Escuro">
+                    🌙
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Central Unificada de <span class="text-gradient">Portais & Serviços</span></h1>
+            <p class="hero-subtitle">Explore a suite completa de ecossistemas web. Selecione uma aplicação abaixo para navegar, testar a demonstração ao vivo ou compartilhar.</p>
+            
+            <!-- Barra de Estatísticas -->
+            <div class="stats-bar">
+                <div class="stat-box">
+                    <div class="stat-number text-gradient">4</div>
+                    <div class="stat-label">Aplicações Ativas</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" style="color: var(--accent-emerald);">100%</div>
+                    <div class="stat-label">Uptime Garantido</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" style="color: var(--accent-secondary);">&lt; 50ms</div>
+                    <div class="stat-label">Latência de Resposta</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" style="color: var(--accent-amber);">v2.5</div>
+                    <div class="stat-label">Versão da Plataforma</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÁREA DE CONTROLES: BUSCA E FILTROS -->
+    <section class="controls-section">
+        <div class="container">
+            <div class="controls-wrapper">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Pesquisar portal, serviço ou tecnologia..." onkeyup="filterSites()">
+                </div>
+                
+                <div class="filter-pills" id="filterPills">
+                    <button class="filter-btn active" data-category="todos" onclick="setCategoryFilter('todos', this)">Todos (4)</button>
+                    <button class="filter-btn" data-category="automotivo" onclick="setCategoryFilter('automotivo', this)">🚗 Automotivo</button>
+                    <button class="filter-btn" data-category="saude" onclick="setCategoryFilter('saude', this)">🏥 Saúde</button>
+                    <button class="filter-btn" data-category="profissional" onclick="setCategoryFilter('profissional', this)">📋 Profissional</button>
+                    <button class="filter-btn" data-category="imobiliario" onclick="setCategoryFilter('imobiliario', this)">🏠 Imobiliário</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GRID DE CARDS DE SITES -->
+    <main class="container">
+        <div class="cards-grid" id="cardsGrid">
+
+            <!-- CARD 1: AUTOMOTIVO -->
+            <article class="site-card" data-category="automotivo" data-search="cesar estética automotiva lavagem polimento higienização carros veiculo agendamento">
+                <div class="card-preview-header" style="background-image: url('https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80');">
+                    <div class="badge-top-left">
+                        <span class="dot-pulse"></span> Online
+                    </div>
+                    <div class="badge-top-right">Destaque</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <span class="card-icon">🚗</span>
+                        <h2 class="card-title">Cesar Estética Automotiva</h2>
+                    </div>
+                    <p class="card-description">Plataforma premium para estética veicular, agendamento de lavagens completas, polimento e higienização interna com atendimento especializado.</p>
+                    <div class="card-tags">
+                        <span class="tag-pill">Automotivo</span>
+                        <span class="tag-pill">Agendamentos</span>
+                        <span class="tag-pill">Polimento</span>
+                        <span class="tag-pill">WhatsApp Direct</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="index.html" class="btn btn-primary">🚀 Acessar</a>
+                        <button class="btn btn-secondary" onclick="openLivePreview('index.html', 'Cesar Estética Automotiva')">👁️ Live Preview</button>
+                        <button class="btn btn-icon" onclick="copySiteLink('index.html')" title="Copiar Link">📋</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 2: SAÚDE -->
+            <article class="site-card" data-category="saude" data-search="saude prime clinica medica medicos consultas exames agendamento doutor">
+                <div class="card-preview-header" style="background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80');">
+                    <div class="badge-top-left">
+                        <span class="dot-pulse"></span> Online
+                    </div>
+                    <div class="badge-top-right">Saúde</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <span class="card-icon">🏥</span>
+                        <h2 class="card-title">Saúde Prime</h2>
+                    </div>
+                    <p class="card-description">Portal clínico especializado em cuidados com a saúde, corpo docente qualificado, especialidades médicas e agendamento rápido de consultas.</p>
+                    <div class="card-tags">
+                        <span class="tag-pill">Clínica Médica</span>
+                        <span class="tag-pill">Especialistas</span>
+                        <span class="tag-pill">Consultas</span>
+                        <span class="tag-pill">Exames</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="pagina3.html" class="btn btn-primary">🚀 Acessar</a>
+                        <button class="btn btn-secondary" onclick="openLivePreview('pagina3.html', 'Saúde Prime — Clínica Médica')">👁️ Live Preview</button>
+                        <button class="btn btn-icon" onclick="copySiteLink('pagina3.html')" title="Copiar Link">📋</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 3: PROFISSIONAL / CAIO CÉSAR -->
+            <article class="site-card" data-category="profissional" data-search="caio cesar da silva linkedin dev web criação de sites tecnico desenvolvimento de sistemas brasil dtf dtf uv filmmaker editor de video bio perfil portfolio contato">
+                <div class="card-preview-header" style="background-image: url('caio_cesar.jpg');">
+                    <div class="badge-top-left">
+                        <span class="dot-pulse"></span> Online
+                    </div>
+                    <div class="badge-top-right">Currículo Online</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <span class="card-icon">👨‍💻</span>
+                        <h2 class="card-title">Caio César Da Silva</h2>
+                    </div>
+                    <p class="card-description">Currículo online de Caio César Da Silva (18 anos). Desenvolvedor Web (Criação de Sites), Técnico em Dev. de Sistemas, Operador DTF na BrasilDTF e Filmmaker.</p>
+                    <div class="card-tags">
+                        <span class="tag-pill">Dev Web & Sites</span>
+                        <span class="tag-pill">Técnico Dev. Sistemas</span>
+                        <span class="tag-pill">BrasilDTF</span>
+                        <span class="tag-pill">LinkedIn Profile</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="pagina4.html" class="btn btn-primary">🚀 Acessar</a>
+                        <button class="btn btn-secondary" onclick="openLivePreview('pagina4.html', 'Caio César Da Silva — Currículo Online')">👁️ Live Preview</button>
+                        <button class="btn btn-icon" onclick="copySiteLink('pagina4.html')" title="Copiar Link">📋</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 4: IMOBILIÁRIO -->
+            <article class="site-card" data-category="imobiliario" data-search="vivalar portal imobiliario casas apartamentos aluguel venda imóveis corretores residencia">
+                <div class="card-preview-header" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80');">
+                    <div class="badge-top-left">
+                        <span class="dot-pulse"></span> Online
+                    </div>
+                    <div class="badge-top-right">Imóveis</div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <span class="card-icon">🏠</span>
+                        <h2 class="card-title">VivaLar Imóveis</h2>
+                    </div>
+                    <p class="card-description">Portal imobiliário de alta performance para compra, venda e aluguel de residências de alto padrão, apartamentos e terrenos com busca refinada.</p>
+                    <div class="card-tags">
+                        <span class="tag-pill">Imobiliário</span>
+                        <span class="tag-pill">Venda & Aluguel</span>
+                        <span class="tag-pill">Lançamentos</span>
+                        <span class="tag-pill">Atendimento</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="pagina6.html" class="btn btn-primary">🚀 Acessar</a>
+                        <button class="btn btn-secondary" onclick="openLivePreview('pagina6.html', 'VivaLar Imóveis')">👁️ Live Preview</button>
+                        <button class="btn btn-icon" onclick="copySiteLink('pagina6.html')" title="Copiar Link">📋</button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- MODAL DE PRÉ-VISUALIZAÇÃO AO VIVO (LIVE PREVIEW) -->
+    <div class="modal-overlay" id="previewModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span style="font-size: 20px;">🖥️</span>
+                    <div>
+                        <div class="modal-title" id="modalSiteTitle">Pré-visualização do Site</div>
+                        <div style="font-size: 12px; color: var(--text-muted);" id="modalSiteUrl">URL: index.html</div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <div class="device-switcher">
+                        <button class="device-btn active" id="btnDesktop" onclick="setDeviceView('desktop')">🖥️ Desktop</button>
+                        <button class="device-btn" id="btnMobile" onclick="setDeviceView('mobile')">📱 Mobile</button>
+                    </div>
+                    <button class="modal-close-btn" onclick="closeLivePreview()" title="Fechar Modal">&times;</button>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <iframe id="previewIframe" class="preview-iframe" src="about:blank" title="Live Preview"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span>PORTAL<span class="text-gradient">HUB</span></span>
+                    <p style="font-size: 13px; color: var(--text-muted); font-weight: 400; margin-top: 4px;">Gerenciamento de aplicações e ecossistemas web integrados.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="pagina2.html">Hub Central</a>
+                    <a href="index.html">Automotivo</a>
+                    <a href="pagina3.html">Saúde</a>
+                    <a href="pagina4.html">Profissional</a>
+                    <a href="pagina6.html">Imobiliário</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Portal Hub — Todos os direitos reservados. Projeto construído com máxima performance e elegância.
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGICA JAVASCRIPT DA PÁGINA HUB -->
+    <script>
+        // Tema Claro / Escuro
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        let currentTheme = localStorage.getItem('hubTheme') || 'dark';
+        
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggleBtn.textContent = theme === 'dark' ? '🌙' : '☀️';
+            localStorage.setItem('hubTheme', theme);
+        }
+        
+        applyTheme(currentTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme(currentTheme);
+        });
+
+        // Filtragem por Categoria e Busca
+        let activeCategory = 'todos';
+
+        function setCategoryFilter(category, btnElement) {
+            activeCategory = category;
+            
+            // Atualizar classes dos botões
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            filterSites();
+        }
+
+        function filterSites() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.site-card');
+
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                const cardSearchData = card.getAttribute('data-search').toLowerCase();
+
+                const categoryMatches = (activeCategory === 'todos' || cardCategory === activeCategory);
+                const searchMatches = (query === '' || cardSearchData.includes(query));
+
+                if (categoryMatches && searchMatches) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal Live Preview
+        const previewModal = document.getElementById('previewModal');
+        const previewIframe = document.getElementById('previewIframe');
+        const modalSiteTitle = document.getElementById('modalSiteTitle');
+        const modalSiteUrl = document.getElementById('modalSiteUrl');
+        const btnDesktop = document.getElementById('btnDesktop');
+        const btnMobile = document.getElementById('btnMobile');
+
+        function openLivePreview(url, title) {
+            modalSiteTitle.textContent = title;
+            modalSiteUrl.textContent = 'URL: ' + url;
+            previewIframe.src = url;
+            setDeviceView('desktop');
+            previewModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLivePreview() {
+            previewModal.classList.remove('active');
+            previewIframe.src = 'about:blank';
+            document.body.style.overflow = 'auto';
+        }
+
+        function setDeviceView(mode) {
+            if (mode === 'mobile') {
+                previewIframe.classList.add('mobile');
+                btnMobile.classList.add('active');
+                btnDesktop.classList.remove('active');
+            } else {
+                previewIframe.classList.remove('mobile');
+                btnDesktop.classList.add('active');
+                btnMobile.classList.remove('active');
+            }
+        }
+
+        // Fechar ao pressionar ESC
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && previewModal.classList.contains('active')) {
+                closeLivePreview();
+            }
+        });
+
+        // Fechar ao clicar fora do container
+        previewModal.addEventListener('click', (e) => {
+            if (e.target === previewModal) {
+                closeLivePreview();
+            }
+        });
+
+        // Copiar Link e Toast Notification
+        function copySiteLink(url) {
+            const fullUrl = window.location.origin + window.location.pathname.replace('pagina2.html', '') + url;
+            navigator.clipboard.writeText(fullUrl).then(() => {
+                showToast('📋 Link do portal copiado para a área de transferência!');
+            }).catch(() => {
+                showToast('✅ URL: ' + url);
+            });
+        }
+
+        function showToast(message) {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span>✨</span><span>${message}</span>`;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
