@@ -696,11 +696,13 @@ h1, h2, h3, h4, .font-display {
 }
 
 .preview-iframe.mobile {
-    width: 414px;
+    width: 100%;
+    max-width: 414px;
     height: 100%;
     border-left: 1px solid var(--border-color);
     border-right: 1px solid var(--border-color);
     box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    margin: 0 auto;
 }
 
 /* Toast Notifications */
